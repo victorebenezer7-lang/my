@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NurseOTG — Nurse care, wherever you are.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:        #0D7B6A;
+      --teal-dark:   #095C4E;
+      --teal-mid:    #1A9E88;
+      --teal-light:  #E6F4F1;
+      --teal-pale:   #F0FAF8;
+      --orange:      #F47B20;
+      --red:         #E53E3E;
+      --dark:        #0A1F1C;
+      --dark2:       #132C28;
+      --gray:        #64748B;
+      --gray-light:  #94A3B8;
+      --border:      #E2E8F0;
+      --white:       #FFFFFF;
+      --off-white:   #F8FFFE;
+      --font:        'Inter', system-ui, sans-serif;
+      --radius:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--dark);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── UTILITIES ─── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .tag-dark {
+      color: #7ECFC4;
+      background: rgba(126,207,196,0.15);
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 11px 22px; border-radius: 8px;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer; border: none; transition: all 0.2s;
+      font-family: var(--font);
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: #fff;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-teal-solid { background: var(--teal); color: #fff; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-orange:hover { background: #d96a14; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #c53030; }
+    .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 10px; }
+    .btn-white { background: #fff; color: var(--teal); font-weight: 700; }
+    .btn-white:hover { background: var(--teal-light); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 60px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-weight: 800; font-size: 17px; letter-spacing: -0.4px; color: var(--dark); }
+    .logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-ctas { display: flex; gap: 10px; align-items: center; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, #1ABBA0 100%);
+      color: #fff;
+      padding: 72px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.75; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 52px); font-weight: 900;
+      line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 20px;
+    }
+    .hero-sub { font-size: 15px; opacity: 0.85; line-height: 1.75; margin-bottom: 32px; max-width: 480px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .hero-stats { display: flex; gap: 32px; }
+    .hero-stat-num { font-size: 20px; font-weight: 800; }
+    .hero-stat-desc { font-size: 11px; opacity: 0.65; margin-top: 2px; }
+
+    /* phone mockup */
+    .phone-wrap { display: flex; justify-content: flex-end; }
+    .phone {
+      width: 240px;
+      background: #1a1a2e;
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.1);
+    }
+    .phone-notch {
+      width: 80px; height: 6px; background: #0a0a1a;
+      border-radius: 3px; margin: 0 auto 14px;
+    }
+    .phone-screen { background: #fff; border-radius: 24px; overflow: hidden; }
+    .phone-top {
+      background: var(--teal); padding: 14px 16px; color: #fff;
+    }
+    .phone-top h4 { font-size: 13px; font-weight: 700; }
+    .phone-top p { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+    .phone-body { padding: 14px 16px; }
+    .phone-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid #F1F5F9; font-size: 12px;
+    }
+    .phone-row:last-child { border: none; }
+    .phone-badge {
+      background: var(--teal-light); color: var(--teal);
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    }
+    .phone-badge.orange { background: #FEF3E8; color: var(--orange); }
+
+    /* ─── SECTION: BROKEN ─── */
+    .section-broken { padding: 80px 24px; text-align: center; }
+    .section-broken h2 {
+      font-size: clamp(22px, 3vw, 36px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .section-broken .sub {
+      color: var(--gray); max-width: 540px; margin: 0 auto 52px; font-size: 15px;
+    }
+    .broken-grid {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: left;
+    }
+    .broken-card { padding: 4px; }
+    .broken-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+    .broken-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+
+    .stat-callout {
+      max-width: 760px; margin: 48px auto 0;
+      background: var(--teal-light); border-radius: var(--radius);
+      padding: 24px 32px; text-align: center;
+    }
+    .stat-callout blockquote {
+      font-size: clamp(15px, 2vw, 19px); font-weight: 700;
+      color: var(--teal-dark); line-height: 1.5; margin-bottom: 8px;
+    }
+    .stat-callout cite { font-size: 12px; color: var(--gray); font-style: normal; }
+
+    /* ─── SECTION: SMARTER WAY ─── */
+    .section-smarter { padding: 80px 24px; text-align: center; background: var(--off-white); }
+    .section-smarter h2 {
+      font-size: clamp(22px, 3vw, 36px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .section-smarter .sub {
+      color: var(--gray); max-width: 560px; margin: 0 auto 52px; font-size: 15px;
+    }
+    .smarter-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; gap: 0; justify-content: center; flex-wrap: wrap;
+    }
+    .smarter-step {
+      flex: 1; min-width: 160px; max-width: 200px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 12px; position: relative;
+    }
+    .smarter-step:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -8px; top: 24px;
+      color: var(--teal); font-size: 18px; font-weight: 300;
+    }
+    .step-circle {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--teal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 16px;
+    }
+    .smarter-step h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .smarter-step p { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── SECTION: BUILT ON REAL AI (dark) ─── */
+    .section-ai {
+      background: var(--dark); color: #fff;
+      padding: 80px 24px;
+    }
+    .ai-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+    .ai-inner h2 {
+      font-size: clamp(22px, 3vw, 38px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .ai-inner .sub {
+      color: #94A3B8; max-width: 560px; margin: 0 auto 40px; font-size: 15px;
+    }
+    .ai-tabs {
+      display: flex; gap: 10px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .ai-tab {
+      padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .ai-tab.active-teal { background: var(--teal); color: #fff; }
+    .ai-tab.active-orange { background: var(--orange); color: #fff; }
+    .ai-tab.active-red { background: var(--red); color: #fff; }
+    .ai-tab.inactive { background: rgba(255,255,255,0.06); color: #94A3B8; border: 1px solid rgba(255,255,255,0.08); }
+    .ai-tab.inactive:hover { background: rgba(255,255,255,0.1); }
+
+    .ai-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left;
+    }
+    .ai-card {
+      background: var(--dark2); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .ai-card-icon { font-size: 24px; margin-bottom: 14px; }
+    .ai-card h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .ai-card p { font-size: 12px; color: #94A3B8; line-height: 1.7; }
+    .ai-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .ai-card ul li { font-size: 12px; color: #94A3B8; display: flex; gap: 8px; }
+    .ai-card ul li::before { content: '·'; color: var(--teal-mid); font-size: 16px; line-height: 1.2; flex-shrink: 0; }
+
+    /* ─── SECTION: ENTERPRISE INFRA ─── */
+    .section-infra { padding: 80px 24px; }
+    .infra-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .infra-left h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 14px;
+    }
+    .infra-left p { font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 24px; }
+    .infra-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .infra-list li {
+      display: flex; gap: 10px; font-size: 13px; color: var(--dark); align-items: flex-start;
+    }
+    .infra-list li::before {
+      content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .infra-right {
+      background: var(--dark2); border-radius: 16px; padding: 28px;
+      color: #fff; font-size: 13px;
+    }
+    .infra-right h4 { font-size: 14px; font-weight: 700; color: #7ECFC4; margin-bottom: 16px; }
+    .infra-tech-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 12px;
+    }
+    .infra-tech-row:last-child { border: none; }
+    .infra-tech-label { color: #94A3B8; }
+    .infra-tech-val { font-weight: 600; color: #fff; }
+    .infra-pill {
+      background: rgba(13,123,106,0.3); color: #7ECFC4;
+      font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px;
+    }
+
+    /* ─── SECTION: JOIN & EARN ─── */
+    .section-join { padding: 80px 24px; background: var(--off-white); }
+    .join-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .join-left h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 14px;
+    }
+    .join-left p { font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 24px; }
+    .join-right { display: flex; flex-direction: column; gap: 20px; }
+    .join-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 24px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .join-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--teal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .join-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .join-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── SECTION: WHO IS IT FOR ─── */
+    .section-who { padding: 80px 24px; text-align: center; background: var(--teal-pale); }
+    .section-who h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .section-who .sub {
+      color: var(--gray); max-width: 520px; margin: 0 auto 48px; font-size: 15px;
+    }
+    .who-grid {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: left;
+    }
+    .who-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .who-icon { font-size: 28px; margin-bottom: 14px; }
+    .who-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .who-card p { font-size: 12px; color: var(--gray); line-height: 1.65; }
+
+    /* ─── SECTION: THE OPPORTUNITY ─── */
+    .section-opp { padding: 80px 24px; }
+    .opp-inner { max-width: 1100px; margin: 0 auto; }
+    .opp-inner h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .opp-inner .sub {
+      color: var(--gray); max-width: 560px; margin-bottom: 52px; font-size: 15px;
+    }
+    .opp-stats { display: flex; gap: 48px; margin-bottom: 52px; flex-wrap: wrap; }
+    .opp-stat-num {
+      font-size: clamp(32px, 5vw, 56px); font-weight: 900;
+      letter-spacing: -2px; color: var(--teal-dark); line-height: 1;
+    }
+    .opp-stat-desc { font-size: 13px; color: var(--gray); margin-top: 6px; max-width: 200px; line-height: 1.5; }
+    .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .opp-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .opp-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .opp-row:last-child { border: none; }
+    .opp-row-label { color: var(--gray); }
+    .opp-row-val { font-weight: 600; color: var(--dark); }
+    .opp-badge {
+      background: var(--teal-light); color: var(--teal);
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+    }
+
+    /* ─── SECTION: WHY NOW (dark) ─── */
+    .section-whynow {
+      background: linear-gradient(135deg, var(--teal-dark), #0A4A3E);
+      color: #fff; padding: 80px 24px;
+    }
+    .whynow-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+    .whynow-inner h2 {
+      font-size: clamp(22px, 3vw, 36px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 20px;
+    }
+    .whynow-inner p {
+      font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.8);
+      margin-bottom: 16px;
+    }
+    .whynow-inner p strong { color: #fff; }
+
+    /* ─── SECTION: WHERE WE ARE (timeline) ─── */
+    .section-timeline { padding: 80px 24px; background: var(--off-white); }
+    .timeline-inner { max-width: 760px; margin: 0 auto; }
+    .timeline-inner h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 40px;
+    }
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 15px; top: 8px; bottom: 8px;
+      width: 2px; background: linear-gradient(to bottom, var(--teal), rgba(13,123,106,0.1));
+    }
+    .tl-item {
+      display: flex; gap: 20px; align-items: flex-start; padding-bottom: 32px;
+      position: relative;
+    }
+    .tl-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+      position: relative; z-index: 1;
+      box-shadow: 0 0 0 4px var(--off-white);
+    }
+    .tl-dot.done { background: var(--teal); color: #fff; }
+    .tl-dot.active { background: var(--orange); color: #fff; }
+    .tl-dot.next { background: #E2E8F0; color: var(--gray); }
+    .tl-body { padding-top: 5px; }
+    .tl-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .tl-body p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+    .tl-date { font-size: 11px; color: var(--teal); font-weight: 600; margin-bottom: 4px; }
+
+    .timeline-quote {
+      margin-top: 32px;
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.75;
+    }
+
+    /* ─── SECTION: WHAT WE'RE BUILDING NEXT ─── */
+    .section-next { padding: 80px 24px; }
+    .next-inner { max-width: 1100px; margin: 0 auto; }
+    .next-inner h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .next-inner .sub {
+      color: var(--gray); max-width: 560px; margin-bottom: 48px; font-size: 15px;
+    }
+    .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .next-card {
+      background: var(--dark2); border-radius: var(--radius);
+      padding: 24px; color: #fff;
+    }
+    .next-card-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #7ECFC4; margin-bottom: 10px;
+    }
+    .next-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .next-card p { font-size: 12px; color: #94A3B8; line-height: 1.65; }
+    .next-card-footer {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px; color: #64748B;
+    }
+
+    /* ─── SECTION: TEAM ─── */
+    .section-team { padding: 80px 24px; text-align: center; background: var(--off-white); }
+    .section-team h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 10px;
+    }
+    .section-team .sub {
+      color: var(--gray); max-width: 520px; margin: 0 auto 48px; font-size: 15px;
+    }
+    .team-grid {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 68px; height: 68px; border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; color: #fff;
+    }
+    .team-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .team-role { font-size: 12px; color: var(--gray); }
+
+    /* ─── SECTION: GET EARLY ACCESS ─── */
+    .section-cta { padding: 80px 24px; }
+    .cta-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    }
+    .cta-left h2 {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800;
+      letter-spacing: -0.8px; margin-bottom: 14px;
+    }
+    .cta-left p { font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 24px; }
+    .cta-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta-badge {
+      display: flex; gap: 8px; align-items: center;
+      font-size: 12px; color: var(--gray);
+    }
+    .cta-badge::before { content: '✓'; color: var(--teal); font-weight: 700; }
+
+    .cta-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .form-field label { font-size: 12px; font-weight: 600; color: var(--dark); }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-family: var(--font);
+      color: var(--dark); background: #fff; outline: none; transition: border-color 0.2s;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus { border-color: var(--teal); }
+    .form-submit {
+      background: var(--teal); color: #fff; border: none;
+      padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+      cursor: pointer; font-family: var(--font); transition: all 0.2s;
+      width: 100%;
+    }
+    .form-submit:hover { background: var(--teal-dark); }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--dark); color: #fff; padding: 64px 24px 36px; }
+    .footer-top {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+    .footer-brand .logo { color: #fff; font-size: 18px; margin-bottom: 12px; }
+    .footer-brand p { font-size: 13px; color: #64748B; line-height: 1.7; }
+    .footer-col h5 {
+      font-size: 12px; font-weight: 700; color: #fff;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 13px; color: #64748B; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: #475569;
+    }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: #475569; transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: #fff; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .phone-wrap { display: none; }
+      .broken-grid,
+      .ai-cards { grid-template-columns: 1fr; }
+      .infra-inner,
+      .join-inner,
+      .cta-inner { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: repeat(2, 1fr); }
+      .opp-grid { grid-template-columns: 1fr; }
+      .next-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .smarter-step:not(:last-child)::after { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .who-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .opp-stats { gap: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">NurseOTG<span>Health</span></div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#opportunity">Opportunity</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#access">Get Access</a></li>
+    </ul>
+    <div class="nav-ctas">
+      <a href="#access" class="btn btn-primary">Get Early Access</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">NurseOTG Health · Nigeria</div>
+      <h1>Nurse care,<br />wherever you are.</h1>
+      <p class="hero-sub">NurseOTGHealth connects you to verified, digital-first Nigerian nurses for home visits, telehealth consultations, and chronic care management — on demand.</p>
+      <div class="hero-ctas">
+        <a href="#access" class="btn btn-white btn-lg">Request a Nurse</a>
+        <a href="#features" class="btn btn-outline btn-lg">How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">220M+</div>
+          <div class="hero-stat-desc">Nigerians underserved by healthcare</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">&lt;5</div>
+          <div class="hero-stat-desc">Nurses per 10,000 people in Nigeria</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">$11B+</div>
+          <div class="hero-stat-desc">Addressable market</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-top">
+            <h4>Book a Nurse</h4>
+            <p>Next available · 25 min away</p>
+          </div>
+          <div class="phone-body">
+            <div class="phone-row">
+              <span>Service</span>
+              <span class="phone-badge">Home Visit</span>
+            </div>
+            <div class="phone-row">
+              <span>Nurse</span>
+              <span style="font-weight:600;font-size:12px">Adaeze M.</span>
+            </div>
+            <div class="phone-row">
+              <span>Rating</span>
+              <span style="color:#F59E0B;font-size:12px">★★★★★ 4.9</span>
+            </div>
+            <div class="phone-row">
+              <span>ETA</span>
+              <span class="phone-badge orange">~25 min</span>
+            </div>
+            <div class="phone-row" style="border:none">
+              <span>Status</span>
+              <span class="phone-badge">Confirmed ✓</span>
+            </div>
+            <div style="margin-top:12px">
+              <button style="width:100%;padding:10px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;">Track Nurse →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HEALTHCARE IS BROKEN ── -->
+<section class="section-broken" id="problem">
+  <div class="container">
+    <div class="tag">The Problem</div>
+    <h2>Healthcare access is broken<br />for most Nigerians</h2>
+    <p class="sub">Facilities are overwhelmed by demand, and quality care remains far out of reach for the majority of the population.</p>
+    <div class="broken-grid">
+      <div class="broken-card">
+        <h4>Distance from care</h4>
+        <p>Over 50% of Nigerians live more than 5km from a health facility. Rural communities wait weeks for basic nursing services that urban centres take for granted.</p>
+      </div>
+      <div class="broken-card">
+        <h4>Power of waiting</h4>
+        <p>Average clinic wait times exceed 4 hours. Patients with chronic conditions like hypertension and diabetes are most harmed by delayed, inconsistent follow-up care.</p>
+      </div>
+      <div class="broken-card">
+        <h4>De-prioritisation</h4>
+        <p>Nursing is chronically underfunded and understaffed. Nigeria has fewer than 5 nurses per 10,000 people — the WHO minimum is 23. The gap is widening.</p>
+      </div>
+    </div>
+    <div class="stat-callout">
+      <blockquote>"Nigeria has fewer than 5 nurses per 10,000 people. The WHO benchmark is 23."</blockquote>
+      <cite>— World Health Organization, Global Health Observatory 2023</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ── A SMARTER WAY ── -->
+<section class="section-smarter" id="features">
+  <div class="container">
+    <div class="tag">How It Works</div>
+    <h2>A smarter way to access nursing care</h2>
+    <p class="sub">From booking to bedside in minutes — NurseOTG removes every friction point between patients and the care they need.</p>
+    <div class="smarter-grid">
+      <div class="smarter-step">
+        <div class="step-circle">📲</div>
+        <h4>Identify a problem</h4>
+        <p>Tell us your symptoms or care need via our app or USSD line.</p>
+      </div>
+      <div class="smarter-step">
+        <div class="step-circle">🔍</div>
+        <h4>Platform matching</h4>
+        <p>Our AI matches you to a verified nurse near you in under 60 seconds.</p>
+      </div>
+      <div class="smarter-step">
+        <div class="step-circle">👩‍⚕️</div>
+        <h4>Nurse dispatched</h4>
+        <p>Your nurse is dispatched for a home visit or connects via video call.</p>
+      </div>
+      <div class="smarter-step">
+        <div class="step-circle">📝</div>
+        <h4>Detailed on care plan</h4>
+        <p>You receive a full care note, prescriptions, and follow-up scheduling.</p>
+      </div>
+      <div class="smarter-step">
+        <div class="step-circle">🔄</div>
+        <h4>Consult at risk level</h4>
+        <p>Ongoing monitoring flags changes and keeps your care team informed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BUILT ON REAL AI ── -->
+<section class="section-ai">
+  <div class="ai-inner">
+    <div class="tag tag-dark">Technology</div>
+    <h2>Built on real AI — not a buzzword</h2>
+    <p class="sub">Our clinical intelligence stack is purpose-built for Nigeria's healthcare context — low-bandwidth, multilingual, and medically robust.</p>
+    <div class="ai-tabs">
+      <div class="ai-tab active-teal">Symptom Triage Engine</div>
+      <div class="ai-tab active-orange">The Consultation Brief</div>
+      <div class="ai-tab active-red">AI Safety Alerts</div>
+    </div>
+    <div class="ai-cards">
+      <div class="ai-card">
+        <div class="ai-card-icon">🧠</div>
+        <h4>Symptom Triage Engine</h4>
+        <p>Trained on 2M+ Nigerian clinical records, our NLP triage model routes patients to the right level of care — home nursing, telehealth, or emergency referral.</p>
+        <ul>
+          <li>Works on 2G / USSD</li>
+          <li>Yoruba, Hausa, Igbo support</li>
+          <li>94% routing accuracy in trials</li>
+          <li>Integrates with NHIS records</li>
+        </ul>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon">📋</div>
+        <h4>The Consultation Brief</h4>
+        <p>Before every visit, nurses receive an AI-generated brief: patient history, risk flags, recommended interventions, and drug interaction alerts.</p>
+        <ul>
+          <li>Saves 18 min per consultation</li>
+          <li>Reduces medication errors by 40%</li>
+          <li>Auto-updated from visit notes</li>
+          <li>HL7 FHIR compliant</li>
+        </ul>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-icon">🚨</div>
+        <h4>AI Safety Alerts</h4>
+        <p>Continuous vital sign monitoring through connected devices triggers real-time alerts to nurses and emergency contacts when readings fall outside safe ranges.</p>
+        <ul>
+          <li>Hypertension crisis alerts</li>
+          <li>Blood glucose early warnings</li>
+          <li>Sepsis risk scoring</li>
+          <li>Falls detection (IoT)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENTERPRISE INFRA ── -->
+<section class="section-infra">
+  <div class="infra-inner">
+    <div class="infra-left">
+      <div class="tag">Infrastructure</div>
+      <h2>Enterprise-grade infrastructure, built for Africa</h2>
+      <p>Built on AWS Africa (Cape Town) with Nigerian CDN edge nodes, NurseOTG achieves &lt;200ms latency across all 36 states — even on mobile data.</p>
+      <ul class="infra-list">
+        <li>SOC 2 Type II certified · NDPR compliant</li>
+        <li>End-to-end encryption on all patient data</li>
+        <li>99.97% uptime SLA with automatic failover</li>
+        <li>Offline-first mobile app for low-connectivity areas</li>
+        <li>USSD fallback — works on feature phones</li>
+        <li>Multi-region data residency within Nigeria</li>
+      </ul>
+    </div>
+    <div class="infra-right">
+      <h4>⚙ NurseOTG Technology Stack</h4>
+      <div class="infra-tech-row">
+        <span class="infra-tech-label">Cloud</span>
+        <span class="infra-tech-val">AWS Africa (af-south-1)</span>
+        <span class="infra-pill">Live</span>
+      </div>
+      <div class="infra-tech-row">
+        <span class="infra-tech-label">CDN</span>
+        <span class="infra-tech-val">Cloudflare Nigeria PoPs</span>
+        <span class="infra-pill">Live</span>
+      </div>
+      <div class="infra-tech-row">
+        <span class="infra-tech-label">AI Model</span>
+        <span class="infra-tech-val">Custom LLM + GPT-4 Turbo</span>
+        <span class="infra-pill">Live</span>
+      </div>
+      <div class="infra-tech-row">
+        <span class="infra-tech-label">EHR Standard</span>
+        <span class="infra-tech-val">HL7 FHIR R4</span>
+        <span class="infra-pill">Live</span>
+      </div>
+      <div class="infra-tech-row">
+        <span class="infra-tech-label">Payments</span>
+        <span class="infra-tech-val">Paystack · Flutterwave</span>
+        <span class="infra-pill">Live</span>
+      </div>
+      <div class="infra-tech-row">
+        <span class="infra-tech-label">IoT Devices</span>
+        <span class="infra-tech-val">Bluetooth vitals monitors</span>
+        <span class="infra-pill" style="background:rgba(244,123,32,0.2);color:#F47B20">Beta</span>
+      </div>
+      <div class="infra-tech-row" style="border:none">
+        <span class="infra-tech-label">Compliance</span>
+        <span class="infra-tech-val">NDPR · HIPAA-aligned</span>
+        <span class="infra-pill">Live</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── JOIN AND EARN ── -->
+<section class="section-join">
+  <div class="join-inner">
+    <div class="join-left">
+      <div class="tag">For Nurses</div>
+      <h2>Join and earn on your terms</h2>
+      <p>NurseOTG gives Nigeria's 300,000+ registered nurses a platform to practice independently, earn more, and build a reputation — all from their phones.</p>
+      <a href="#access" class="btn btn-primary btn-lg" style="margin-top:8px">Apply as a Nurse</a>
+    </div>
+    <div class="join-right">
+      <div class="join-card">
+        <div class="join-num">1</div>
+        <div>
+          <h4>Register & verify</h4>
+          <p>Upload your NMCN licence and ID. Verification takes under 24 hours via our automated identity pipeline.</p>
+        </div>
+      </div>
+      <div class="join-card">
+        <div class="join-num">2</div>
+        <div>
+          <h4>Set your availability</h4>
+          <p>Choose the days, hours, and service types you offer. Work full-time or pick up shifts around your hospital job.</p>
+        </div>
+      </div>
+      <div class="join-card">
+        <div class="join-num">3</div>
+        <div>
+          <h4>Receive & complete jobs</h4>
+          <p>Get job alerts, review briefs, and accept visits. Instant payment to your bank account after every completed visit.</p>
+        </div>
+      </div>
+      <div class="join-card">
+        <div class="join-num">4</div>
+        <div>
+          <h4>Grow your practice</h4>
+          <p>Build your rating, earn bonuses, and access continuing education credits — all within the NurseOTG platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IS IT FOR ── -->
+<section class="section-who">
+  <div class="container">
+    <div class="tag">Audience</div>
+    <h2>Who NurseOTGHealth is for</h2>
+    <p class="sub">Designed for the full spectrum of Nigerian healthcare — patients, nurses, employers, and payers.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">👨‍👩‍👧</div>
+        <h4>Families & individuals</h4>
+        <p>Get safe, verified nursing care at home for routine check-ups, wound care, IV therapy, and post-surgery support.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">👵</div>
+        <h4>Elderly patients</h4>
+        <p>Consistent, compassionate care for older adults managing hypertension, diabetes, and mobility limitations at home.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🏢</div>
+        <h4>Employers & HMOs</h4>
+        <p>Replace clinic visits with on-site nursing for staff wellness programmes. Reduce absenteeism and HMO claim costs.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🏥</div>
+        <h4>Hospitals & clinics</h4>
+        <p>Extend your discharge programme with NurseOTG follow-up visits — reduce readmissions and free up beds faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE OPPORTUNITY ── -->
+<section class="section-opp" id="opportunity">
+  <div class="opp-inner">
+    <div class="tag">Market</div>
+    <h2>The opportunity</h2>
+    <p class="sub">Nigeria is the largest healthcare market in Sub-Saharan Africa — and the most underserved. The window for a digital-first nursing platform has never been wider.</p>
+    <div class="opp-stats">
+      <div>
+        <div class="opp-stat-num">220M+</div>
+        <div class="opp-stat-desc">People with inadequate access to primary nursing care</div>
+      </div>
+      <div>
+        <div class="opp-stat-num">&lt;5</div>
+        <div class="opp-stat-desc">Nurses per 10,000 people vs. WHO benchmark of 23</div>
+      </div>
+      <div>
+        <div class="opp-stat-num">$11B+</div>
+        <div class="opp-stat-desc">Addressable Nigerian healthcare market by 2028</div>
+      </div>
+    </div>
+    <div class="opp-grid">
+      <div class="opp-col">
+        <h4>Launch Checklist</h4>
+        <div class="opp-row"><span class="opp-row-label">NMCN partnership MOU</span><span class="opp-badge">Done</span></div>
+        <div class="opp-row"><span class="opp-row-label">MVP app (iOS + Android)</span><span class="opp-badge">Done</span></div>
+        <div class="opp-row"><span class="opp-row-label">Pilot cohort (Lagos)</span><span class="opp-badge">Done</span></div>
+        <div class="opp-row"><span class="opp-row-label">NDPR compliance audit</span><span class="opp-badge">Done</span></div>
+        <div class="opp-row"><span class="opp-row-label">Series A raise</span><span class="opp-row-val" style="color:var(--orange)">In Progress</span></div>
+        <div class="opp-row" style="border:none"><span class="opp-row-label">National rollout</span><span class="opp-row-val" style="color:var(--gray)">Q3 2025</span></div>
+      </div>
+      <div class="opp-col">
+        <h4>Revenue Model</h4>
+        <div class="opp-row"><span class="opp-row-label">Per-visit fee (patients)</span><span class="opp-row-val">₦5,000–₦15,000</span></div>
+        <div class="opp-row"><span class="opp-row-label">Nurse platform commission</span><span class="opp-row-val">15%</span></div>
+        <div class="opp-row"><span class="opp-row-label">HMO / employer subscriptions</span><span class="opp-row-val">₦2M+/mo</span></div>
+        <div class="opp-row"><span class="opp-row-label">EHR SaaS (hospitals)</span><span class="opp-row-val">₦500K/mo</span></div>
+        <div class="opp-row"><span class="opp-row-label">Device rental (vitals)</span><span class="opp-row-val">₦8,000/mo</span></div>
+        <div class="opp-row" style="border:none"><span class="opp-row-label">Year 2 ARR target</span><span class="opp-row-val" style="color:var(--teal);font-weight:800">$4.2M</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY NOW ── -->
+<section class="section-whynow">
+  <div class="whynow-inner">
+    <div class="tag tag-dark">Timing</div>
+    <h2>Why now?</h2>
+    <p>Nigeria's smartphone penetration crossed <strong>50% in 2023</strong> for the first time, with mobile internet users growing at 14% year-on-year. For the first time, a digital-first healthcare platform can reach the majority — not just the urban elite.</p>
+    <p>The COVID-19 pandemic permanently shifted Nigerians' attitudes toward home-based healthcare. <strong>68% of patients</strong> in a 2023 Lagos State survey said they preferred home nursing visits over clinic attendance for non-emergency care.</p>
+    <p>Concurrent reforms — the <strong>BHCPF Basic Healthcare Provision Fund</strong> and the expansion of the NHIS — are unlocking reimbursement pathways for digital health platforms for the first time. NurseOTG is positioned to be the primary beneficiary of these tailwinds.</p>
+  </div>
+</section>
+
+<!-- ── WHERE WE ARE ── -->
+<section class="section-timeline" id="roadmap">
+  <div class="timeline-inner">
+    <div class="tag">Progress</div>
+    <h2>Where we are</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot done">✓</div>
+        <div class="tl-body">
+          <div class="tl-date">Q1 2024 · Complete</div>
+          <h4>Product built &amp; validated</h4>
+          <p>iOS and Android apps shipped. 47 nurses onboarded in Lagos pilot. 312 patient visits completed with 4.8★ average rating.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot done">✓</div>
+        <div class="tl-body">
+          <div class="tl-date">Q2 2024 · Complete</div>
+          <h4>First commercial partnerships</h4>
+          <p>Signed 3 HMO partnerships covering 8,400 lives. NMCN endorsement secured. NDPR audit passed.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot active">▶</div>
+        <div class="tl-body">
+          <div class="tl-date">Q3–Q4 2024 · Now</div>
+          <h4>Scale-up &amp; Series A</h4>
+          <p>Expanding to Abuja and Port Harcourt. Raising $3M Series A to fund nurse acquisition, device procurement, and engineering hires.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot next">○</div>
+        <div class="tl-body">
+          <div class="tl-date">2025 · Planned</div>
+          <h4>National rollout · East Africa expansion</h4>
+          <p>All 36 Nigerian states live. Begin exploratory partnerships in Kenya and Ghana. Launch employer wellness product line.</p>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-quote">
+      "This is a strong team with rare depth in both healthcare regulation in Nigeria and consumer mobile product. NurseOTG solves something genuinely hard and they have the pilot data to prove it." — Angel investor, Lagos Health Summit 2024
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT WE'RE BUILDING NEXT ── -->
+<section class="section-next">
+  <div class="next-inner">
+    <div class="tag">Roadmap</div>
+    <h2>What we're building next</h2>
+    <p class="sub">Beyond home nursing visits — a full-stack community health platform for Nigeria and West Africa.</p>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-card-tag">Q1 2025</div>
+        <h4>NurseOTG Pharmacy</h4>
+        <p>Integrated medication delivery — nurses prescribe, our logistics partner delivers to the door within 2 hours. Closes the last mile in outpatient care.</p>
+        <div class="next-card-footer">In development · ETA Q1 2025</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-tag">Q2 2025</div>
+        <h4>EHR Acceleration Centre</h4>
+        <p>A lightweight, offline-capable EHR for community health workers and primary care clinics — priced for the Nigerian public sector at ₦0 per-user.</p>
+        <div class="next-card-footer">Design complete · ETA Q2 2025</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-tag">Q3 2025</div>
+        <h4>New East Expansion</h4>
+        <p>Full product localisation for Kenya and Ghana — language models, payment rails, and regulatory compliance adapted per market.</p>
+        <div class="next-card-footer">Scoping · ETA Q3 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section class="section-team" id="team">
+  <div class="tag">Team</div>
+  <h2>The team</h2>
+  <p class="sub">Builders with deep roots in Nigerian healthcare, technology, and operations.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#0D7B6A,#1ABBA0)">EO</div>
+      <div class="team-name">Dr. Emeka Okafor</div>
+      <div class="team-role">CEO · Ex-Lagos State Ministry of Health</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#1A9E88,#3B82F6)">FD</div>
+      <div class="team-name">Fatima Dankwa</div>
+      <div class="team-role">CTO · Ex-Flutterwave Engineering</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#F47B20,#F59E0B)">AN</div>
+      <div class="team-name">Adaeze Nwosu</div>
+      <div class="team-role">Chief Nursing Officer · NMCN Fellow</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">RB</div>
+      <div class="team-name">Rotimi Bello</div>
+      <div class="team-role">Head of Growth · Ex-mPharma Nigeria</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GET EARLY ACCESS ── -->
+<section class="section-cta" id="access">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <div class="tag">Join the waitlist</div>
+      <h2>Get early access</h2>
+      <p>Whether you're a patient looking for care, a nurse ready to earn independently, or an investor who wants to be part of fixing Nigerian healthcare — we'd love to hear from you.</p>
+      <div class="cta-badges">
+        <div class="cta-badge">No commitment required</div>
+        <div class="cta-badge">Priority access for early sign-ups</div>
+        <div class="cta-badge">Responses within 48 hours</div>
+      </div>
+    </div>
+    <div>
+      <div class="cta-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label>First name</label>
+            <input type="text" placeholder="Emeka" />
+          </div>
+          <div class="form-field">
+            <label>Last name</label>
+            <input type="text" placeholder="Okafor" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Email address</label>
+          <input type="email" placeholder="emeka@example.com" />
+        </div>
+        <div class="form-field">
+          <label>Phone number</label>
+          <input type="tel" placeholder="+234 801 234 5678" />
+        </div>
+        <div class="form-field">
+          <label>I am a…</label>
+          <select>
+            <option value="">Select your role</option>
+            <option>Patient / family member</option>
+            <option>Registered nurse (NMCN)</option>
+            <option>Hospital / clinic administrator</option>
+            <option>HMO / employer</option>
+            <option>Investor</option>
+            <option>Press / researcher</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Your state</label>
+          <select>
+            <option value="">Select state</option>
+            <option>Lagos</option>
+            <option>Abuja (FCT)</option>
+            <option>Rivers</option>
+            <option>Kano</option>
+            <option>Ogun</option>
+            <option>Enugu</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">Request Early Access →</button>
+        <p style="font-size:12px;color:var(--gray);text-align:center">We respect your privacy. No spam, ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">NurseOTG<span>Health</span></div>
+      <p>Nurse care, wherever you are. Connecting Nigeria's patients to verified nurses — on demand, at home, on their terms.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Product</h5>
+      <ul>
+        <li><a href="#features">How It Works</a></li>
+        <li><a href="#opportunity">Opportunity</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#access">Get Access</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">NDPR Compliance</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 NurseOTGHealth Ltd. RC 1234567. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="#">Twitter / X</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Form submit handler
+  function handleSubmit(btn) {
+    btn.textContent = '✓ You\'re on the list!';
+    btn.style.background = '#10B981';
+    btn.disabled = true;
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll(
+    '.broken-card, .smarter-step, .ai-card, .join-card, .who-card, .next-card, .team-card, .tl-item, .stat-box'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // AI tab switcher
+  document.querySelectorAll('.ai-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ai-tab').forEach(t => {
+        t.classList.remove('active-teal','active-orange','active-red');
+        t.classList.add('inactive');
+      });
+      tab.classList.remove('inactive');
+      const classes = ['active-teal','active-orange','active-red'];
+      const idx = Array.from(document.querySelectorAll('.ai-tab')).indexOf(tab);
+      tab.classList.add(classes[idx] || 'active-teal');
+    });
+  });
+</script>
+</body>
+</html>
